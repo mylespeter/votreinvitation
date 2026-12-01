@@ -1,0 +1,460 @@
+/* ==========================================================================
+   my-ui — tokens de design + thème clair / sombre
+   À importer après "tailwindcss" dans app/globals.css.
+   Toutes les couleurs passent par des variables : un composant écrit avec
+   les classes du kit (bg-card, text-ink, border-line…) est prêt pour le mode
+   sombre sans rien ajouter.
+   ========================================================================== */
+
+/* `dark:` s'active avec la classe .dark posée sur <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  /* Couleur de l'école — réglable à chaud (AccentPicker) */
+  --accent: #2563eb;
+  --accent-50: color-mix(in srgb, var(--accent) 5%, #fff);
+  --accent-100: color-mix(in srgb, var(--accent) 10%, #fff);
+  --accent-200: color-mix(in srgb, var(--accent) 25%, #fff);
+  --accent-300: color-mix(in srgb, var(--accent) 50%, #fff);
+  --accent-600: color-mix(in srgb, var(--accent) 88%, #000);
+  --accent-700: color-mix(in srgb, var(--accent) 75%, #000);
+  --accent-900: color-mix(in srgb, var(--accent) 50%, #000);
+  --on-accent: #fff;
+
+  /* Surfaces et neutres */
+  --page: #f6f7f9;
+  --card: #ffffff;
+  --head: #f8f9fb;
+  --soft: #f2f4f7;
+  --line: #e7e9ee;
+  --line-soft: #eef0f3;
+  --line-strong: #d4d8df;
+  --faint: #9ca3af;
+  --ink: #111827;
+  --ink-2: #374151;
+  --muted: #6b7280;
+
+  /* États */
+  --ok: #22a06b;
+  --ok-bg: #e6f6ec;
+  --ok-ink: #146c3c;
+  --warn: #f59e0b;
+  --warn-bg: #fff3df;
+  --warn-ink: #8a5300;
+  --bad: #e5484d;
+  --bad-bg: #fdecec;
+  --bad-ink: #b42318;
+  --danger: #d92d20;
+  --info: #1a56c8;
+  --info-bg: #e8f0fe;
+  --vio-bg: #f1ecfe;
+  --vio-ink: #5b3cc4;
+  --sky-bg: #e0f2fe;
+  --sky-ink: #075985;
+  --pink-bg: #fce7f3;
+  --pink-ink: #9d174d;
+
+  /* Surfaces inversées : info-bulle, barre d'actions groupées, toast */
+  --inverse: #111827;
+  --on-inverse: #ffffff;
+  --inverse-link: #9ec5ff;
+  --inverse-danger: #fda29b;
+
+  /* Séries des graphiques : 8 couleurs dans un ordre fixe, validé daltonisme (clair) */
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #6250d6;
+  --series-8: #e34948;
+
+  --header: rgb(255 255 255 / 0.92);
+  --backdrop: rgb(17 24 39 / 0.45);
+  --shadow-pop: 0 8px 24px rgb(17 24 39 / 0.1);
+  --shadow-menu: 0 12px 32px rgb(17 24 39 / 0.14);
+  --shadow-modal: 0 24px 60px rgb(17 24 39 / 0.25);
+}
+
+/* Thème sombre : écran seulement. À l'impression, la page reste claire (papier blanc). */
+@media screen {
+  .dark {
+    color-scheme: dark;
+
+    --accent-50: color-mix(in srgb, var(--accent) 9%, #111823);
+    --accent-100: color-mix(in srgb, var(--accent) 18%, #111823);
+    --accent-200: color-mix(in srgb, var(--accent) 34%, #111823);
+    --accent-300: color-mix(in srgb, var(--accent) 58%, #111823);
+    --accent-600: color-mix(in srgb, var(--accent) 82%, #fff);
+    --accent-700: color-mix(in srgb, var(--accent) 50%, #fff);
+    --accent-900: color-mix(in srgb, var(--accent) 28%, #fff);
+
+    --page: #0b0f17;
+    --card: #111823;
+    --head: #151d2a;
+    --soft: #1b2433;
+    --line: #243041;
+    --line-soft: #1c2534;
+    --line-strong: #344256;
+    --faint: #66748a;
+    --ink: #e7eaf0;
+    --ink-2: #c4cbd7;
+    --muted: #8d97a9;
+
+    --ok: #2fb67c;
+    --ok-bg: color-mix(in srgb, #22a06b 18%, #111823);
+    --ok-ink: #63d6a0;
+    --warn: #f5a524;
+    --warn-bg: color-mix(in srgb, #f59e0b 17%, #111823);
+    --warn-ink: #f6c665;
+    --bad: #ef5b60;
+    --bad-bg: color-mix(in srgb, #e5484d 19%, #111823);
+    --bad-ink: #ff8f8a;
+    --danger: #e5484d;
+    --info: #7aa6ff;
+    --info-bg: color-mix(in srgb, #2f6fe4 22%, #111823);
+    --vio-bg: color-mix(in srgb, #7c5cff 22%, #111823);
+    --vio-ink: #bba6ff;
+    --sky-bg: color-mix(in srgb, #0ea5e9 20%, #111823);
+    --sky-ink: #7dd3fc;
+    --pink-bg: color-mix(in srgb, #ec4899 20%, #111823);
+    --pink-ink: #f9a8d4;
+
+    --inverse: #eef1f6;
+    --on-inverse: #0b0f17;
+    --inverse-link: var(--accent);
+    --inverse-danger: #b42318;
+
+    /* Séries : mêmes teintes, pas choisis pour la surface sombre (validés) */
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-4: #c98500;
+    --series-5: #d55181;
+    --series-6: #008300;
+    --series-7: #9085e9;
+    --series-8: #e66767;
+
+    --header: rgb(17 24 35 / 0.86);
+    --backdrop: rgb(2 5 10 / 0.62);
+    --shadow-pop: 0 10px 28px rgb(0 0 0 / 0.45);
+    --shadow-menu: 0 14px 36px rgb(0 0 0 / 0.5);
+    --shadow-modal: 0 24px 60px rgb(0 0 0 / 0.6);
+  }
+}
+
+/* Les variables deviennent des classes Tailwind : bg-card, text-muted, border-line… */
+@theme inline {
+  --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-accent: var(--accent);
+  --color-accent-50: var(--accent-50);
+  --color-accent-100: var(--accent-100);
+  --color-accent-200: var(--accent-200);
+  --color-accent-300: var(--accent-300);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
+  --color-accent-900: var(--accent-900);
+  --color-on-accent: var(--on-accent);
+
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-head: var(--head);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-line-strong: var(--line-strong);
+  --color-faint: var(--faint);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --color-bad-ink: var(--bad-ink);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-vio-bg: var(--vio-bg);
+  --color-vio-ink: var(--vio-ink);
+  --color-sky-bg: var(--sky-bg);
+  --color-sky-ink: var(--sky-ink);
+  --color-pink-bg: var(--pink-bg);
+  --color-pink-ink: var(--pink-ink);
+
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-4: var(--series-4);
+  --color-series-5: var(--series-5);
+  --color-series-6: var(--series-6);
+  --color-series-7: var(--series-7);
+  --color-series-8: var(--series-8);
+
+  --color-inverse: var(--inverse);
+  --color-on-inverse: var(--on-inverse);
+  --color-inverse-link: var(--inverse-link);
+  --color-inverse-danger: var(--inverse-danger);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --shadow-pop: var(--shadow-pop);
+  --shadow-menu: var(--shadow-menu);
+  --shadow-modal: var(--shadow-modal);
+
+  --animate-pop-in: ui-pop-in 0.12s ease-out;
+  --animate-pop-up: ui-pop-up 0.12s ease-out;
+  --animate-modal-in: ui-modal-in 0.16s ease-out;
+  --animate-drawer-in: ui-drawer-in 0.2s ease-out;
+  --animate-toast-in: ui-toast-in 0.2s ease-out;
+}
+
+@keyframes ui-pop-in { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes ui-pop-up { from { opacity: 0; transform: translateY(4px); } }
+@keyframes ui-modal-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes ui-drawer-in { from { opacity: 0; transform: translateX(32px); } }
+@keyframes ui-toast-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes ui-shimmer { to { background-position: -200% 0; } }
+
+/*
+  Couleur du texte, fond et police de la page.
+  Hors @layer et avec « :root body » pour passer devant le body {…} que Next.js
+  met par défaut dans globals.css (texte #171717, fond blanc, Arial) : sans ça,
+  le texte reste foncé en mode sombre.
+  Attention : une règle avec !important sur body (color: black !important…)
+  passe quand même devant. Il ne faut pas en mettre.
+*/
+:root {
+  background: var(--page);
+  color: var(--ink);
+}
+:root body {
+  background: var(--page);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+  ::selection { background: var(--accent-200); }
+  .dark ::-webkit-scrollbar { width: 10px; height: 10px; }
+  .dark ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; border: 2px solid var(--card); }
+  .dark ::-webkit-scrollbar-track { background: transparent; }
+}
+
+/* --------------------------------------------------------------------------
+   Les quelques styles qui ne s'écrivent pas bien en classes utilitaires
+   -------------------------------------------------------------------------- */
+@layer components {
+  /* Texte coupé avec « … » — l'info-bulle affiche le texte complet */
+  .ui-trunc { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Info-bulle globale */
+  .ui-tip {
+    position: fixed; z-index: 100; top: 0; left: 0;
+    max-width: min(280px, calc(100vw - 16px));
+    padding: 6px 10px; border-radius: 6px;
+    background: var(--inverse); color: var(--on-inverse);
+    font-size: 12px; line-height: 17px; font-weight: 500; overflow-wrap: anywhere;
+    pointer-events: none; visibility: hidden; opacity: 0; transform: translateY(3px);
+    transition: opacity .12s, transform .12s, visibility .12s;
+  }
+  .ui-tip[data-below] { transform: translateY(-3px); }
+  .ui-tip[data-show] { visibility: visible; opacity: 1; transform: none; }
+  .ui-tip::after {
+    content: ""; position: absolute; top: 100%; left: var(--ax, 50%);
+    width: 8px; height: 8px; margin: -4px 0 0 -4px;
+    background: var(--inverse); transform: rotate(45deg);
+  }
+  .ui-tip[data-below]::after { top: auto; bottom: 100%; margin: 0 0 -4px -4px; }
+  .ui-tip[data-side]::after { display: none; }
+
+  /* Interrupteur */
+  .ui-switch { position: relative; display: inline-flex; width: 38px; height: 22px; flex: none; }
+  .ui-switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .ui-switch i { position: absolute; inset: 0; border-radius: 999px; background: var(--line-strong); transition: background .15s; }
+  .ui-switch i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .2); transition: transform .15s; }
+  .ui-switch input:checked + i { background: var(--accent); }
+  .ui-switch input:checked + i::after { transform: translateX(16px); }
+  .ui-switch input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ui-switch input:disabled + i { opacity: .5; }
+
+  /* Curseur */
+  .ui-range { --p: 30%; width: 100%; height: 22px; margin: 0; background: transparent; appearance: none; -webkit-appearance: none; cursor: pointer; }
+  .ui-range::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--accent) var(--p), var(--line) var(--p)); }
+  .ui-range::-moz-range-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--accent) var(--p), var(--line) var(--p)); }
+  .ui-range::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -7px; border: 2px solid var(--accent); border-radius: 999px; background: var(--card); box-shadow: 0 1px 3px rgb(0 0 0 / .2); -webkit-appearance: none; }
+  .ui-range::-moz-range-thumb { width: 16px; height: 16px; border: 2px solid var(--accent); border-radius: 999px; background: var(--card); }
+  .ui-range:focus-visible { outline: none; }
+  .ui-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--accent-200); }
+
+  /* Squelette de chargement */
+  .ui-skel { background: linear-gradient(90deg, var(--line), var(--soft), var(--line)); background-size: 200% 100%; animation: ui-shimmer 1.4s infinite; }
+
+  /* Rayures de la récréation (emploi du temps) */
+  .ui-stripes { background: repeating-linear-gradient(135deg, var(--head) 0 6px, var(--line-soft) 6px 12px); }
+
+  /* Fenêtres natives <dialog> */
+  dialog.ui-dialog { max-width: calc(100vw - 24px); padding: 0; border: 0; background: var(--card); color: var(--ink); }
+  dialog.ui-dialog::backdrop { background: var(--backdrop); }
+  html:has(dialog.ui-dialog[open]) { overflow: hidden; }
+}
+
+/* ------------------------------------------------------------------
+   Mises en page qui dépendent de la largeur du composant (container
+   queries). Hors @layer pour passer devant les classes utilitaires.
+   ------------------------------------------------------------------ */
+
+  /* Tableau de données : colonnes masquées, puis cartes sur téléphone */
+  .ui-dt { container: dt / inline-size; }
+  .ui-dt .ui-dt-mobile, .ui-dt .ui-dt-pagetxt { display: none; }
+
+  @container dt (min-width: 641px) and (max-width: 1040px) {
+    .ui-dt [data-hide="lg"] { display: none; }
+  }
+  @container dt (min-width: 641px) and (max-width: 880px) {
+    .ui-dt [data-hide="md"] { display: none; }
+    .ui-dt .ui-dt-act-label { display: none; }
+    .ui-dt .ui-dt-act-btn { width: 32px; padding: 0; }
+  }
+  @container dt (max-width: 640px) {
+    .ui-dt .ui-dt-desktop { display: none; }
+    .ui-dt .ui-dt-mobile { display: flex; }
+    .ui-dt .ui-dt-wrap { border: 0; border-radius: 0; background: transparent; overflow: visible; }
+    .ui-dt table, .ui-dt tbody { display: block; }
+    .ui-dt thead { display: none; }
+    .ui-dt tbody tr {
+      display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; column-gap: 10px;
+      margin-bottom: 10px; padding: 12px 14px;
+      border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+    }
+    .ui-dt tbody tr:last-child { margin-bottom: 0; }
+    .ui-dt tbody tr[data-selected] { border-color: var(--accent-300); background: var(--accent-50); }
+    .ui-dt tbody td { display: block; padding: 0; border: 0; overflow: visible; background: transparent !important; }
+    .ui-dt td[data-role="check"] { grid-row: 1; grid-column: 1; align-self: center; width: auto; text-align: left; }
+    .ui-dt td[data-role="title"] { grid-row: 1; grid-column: 2; min-width: 0; }
+    .ui-dt td[data-role="aside"] { grid-row: 1; grid-column: 3; align-self: center; }
+    .ui-dt td[data-role="row"] {
+      grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      min-width: 0; padding: 7px 0; border-top: 1px solid var(--line-soft); font-size: 13px; text-align: right;
+    }
+    .ui-dt td[data-role="row"]:nth-child(1 of [data-role="row"]) { margin-top: 10px; }
+    .ui-dt td[data-role="row"][data-label]::before { content: attr(data-label); flex: none; font-size: 12px; color: var(--muted); text-align: left; }
+    .ui-dt td[data-role="row"] > * { min-width: 0; }
+    .ui-dt td[data-role="row"] > div { flex: 1; justify-content: flex-end; }
+    .ui-dt td[data-role="row"] .ui-trunc { flex: 0 1 auto; }
+    .ui-dt td[data-role="actions"] { grid-column: 1 / -1; padding-top: 10px; }
+    .ui-dt .ui-dt-act { justify-content: stretch; }
+    .ui-dt .ui-dt-act-btn { flex: 1; height: 38px; }
+    .ui-dt .ui-dt-act-icon { width: 38px; height: 38px; border: 1px solid var(--line-strong); }
+    .ui-dt .ui-dt-pages { display: none; }
+    .ui-dt .ui-dt-pagetxt { display: inline; }
+    .ui-dt .ui-dt-range { display: none; }
+    .ui-dt .ui-dt-total { flex-basis: 100%; }
+  }
+
+  /* Emploi du temps : un jour à la fois sur petite largeur */
+  .ui-sched { container: sched / inline-size; }
+  .ui-sched .ui-sched-picker { display: none; }
+  @container sched (max-width: 620px) {
+    .ui-sched .ui-sched-grid { grid-template-columns: 56px minmax(0, 1fr); }
+    .ui-sched .ui-sched-day:not([data-on]) { display: none; }
+    .ui-sched .ui-sched-break { grid-column: 2; }
+    .ui-sched .ui-sched-picker { display: flex; }
+  }
+
+  /* Saisie des cotes : colonnes plus étroites */
+  .ui-grades { container-type: inline-size; }
+  @container (max-width: 400px) {
+    .ui-grades .ui-gc { width: 46px; }
+    .ui-grades .ui-gt { width: 50px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-skel { animation: none; }
+    .ui-tip { transition: none; }
+    [class*="animate-"]:not(.animate-spin) { animation: none !important; }
+    /* Un indicateur de chargement doit toujours tourner (sinon on croit que tout est bloqué),
+       même quand Windows / le téléphone demande moins d'animations : on le ralentit seulement. */
+    .animate-spin { animation-duration: 1.4s !important; }
+  }
+
+/* ==========================================================================
+   Documents et impression
+   ========================================================================== */
+
+/* Feuille « papier » (bulletin, fiche de paie, carte) : toujours claire,
+   même en mode sombre. Ne redéfinit pas --accent (couleur de l'école). */
+.ui-doc {
+  color-scheme: light;
+  --accent-50: color-mix(in srgb, var(--accent) 5%, #fff);
+  --accent-100: color-mix(in srgb, var(--accent) 10%, #fff);
+  --accent-200: color-mix(in srgb, var(--accent) 25%, #fff);
+  --accent-300: color-mix(in srgb, var(--accent) 50%, #fff);
+  --accent-600: color-mix(in srgb, var(--accent) 88%, #000);
+  --accent-700: color-mix(in srgb, var(--accent) 75%, #000);
+  --accent-900: color-mix(in srgb, var(--accent) 50%, #000);
+  --card: #fff;
+  --head: #f8f9fb;
+  --soft: #f2f4f7;
+  --line: #e1e4ea;
+  --line-soft: #eef0f3;
+  --line-strong: #c9ced6;
+  --faint: #9ca3af;
+  --ink: #111827;
+  --ink-2: #374151;
+  --muted: #6b7280;
+  --ok: #22a06b; --ok-bg: #e6f6ec; --ok-ink: #146c3c;
+  --warn: #f59e0b; --warn-bg: #fff3df; --warn-ink: #8a5300;
+  --bad: #e5484d; --bad-bg: #fdecec; --bad-ink: #b42318;
+  --info: #1a56c8; --info-bg: #e8f0fe;
+  background: #fff;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.ui-print-only { display: none; }
+
+@media print {
+  :root, :root body { background: #fff !important; }
+  .ui-no-print { display: none !important; }
+  .ui-print-only { display: revert; }
+  .ui-page-break { break-before: page; }
+  .ui-avoid-break { break-inside: avoid; }
+
+  /* printElement() : seul l'élément visé reste visible */
+  [data-print-hide] { display: none !important; }
+  [data-print-path] {
+    display: block !important; position: static !important;
+    width: auto !important; max-width: none !important; min-height: 0 !important;
+    margin: 0 !important; padding: 0 !important; gap: 0 !important;
+    border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+    background: none !important; overflow: visible !important; transform: none !important;
+  }
+  [data-print-target].ui-doc, [data-print-target] .ui-doc {
+    width: auto !important; min-height: 0 !important; padding: 0 !important;
+    margin: 0 !important; box-shadow: none !important;
+  }
+  .ui-doc-scroll { padding: 0 !important; background: none !important; overflow: visible !important; }
+
+  /* Pas d'info-bulles, de toasts ni de fond d'animation sur le papier */
+  .ui-tip, [data-toast-region] { display: none !important; }
+  a[href^="http"]::after { content: none; }
+}

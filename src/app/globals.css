@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "../components/my-ui/styles.css";
+
+/* Couleur d'accent de la plateforme (ambre doré, assorti à l'invitation).
+   Modifiable par chaque utilisateur avec le sélecteur de couleur. */
+:root {
+  --accent: #b45309;
+  --font-inter: "Inter";
+  --font-cormorant: "Cormorant Garamond";
+  --font-vibes: "Great Vibes";
+  --font-cinzel: "Cinzel";
+  --font-playfair: "Playfair Display";
+  --font-allison: "Allison";
+}
+
+/* Polices décoratives (reprises de l'invitation) */
+@theme inline {
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-script: var(--font-vibes), cursive;
+}
