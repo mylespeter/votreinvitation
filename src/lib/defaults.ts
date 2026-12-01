@@ -37,6 +37,7 @@ export const DEFAULT_SETTINGS: Settings = {
   },
   qrVerrouilleAvantJourJ: true,
   afficherTable: true,
+  cadre: false,
   medias: {
     photo: "/invitation/photo.jpg",
     saveTheDate: "/invitation/save-the-date.svg",

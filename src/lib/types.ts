@@ -52,6 +52,8 @@ export type Settings = {
   textes: Textes;
   qrVerrouilleAvantJourJ: boolean;
   afficherTable: boolean;
+  /** Cadre doré autour de la carte (désactivé par défaut : modèle v22 « sans cadre »). */
+  cadre: boolean;
   medias: { photo: string; saveTheDate: string; musique: string };
   whatsapp: {
     message: string;

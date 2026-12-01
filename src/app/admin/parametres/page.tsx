@@ -59,18 +59,18 @@ export default function SettingsRoute() {
 }
 
 function SettingsPage() {
-  const { settings, saveSettings, invitations, tableById } = useStore();
+  const { settings, saveSettings, invitations, tableById, loading } = useStore();
   const toast = useNotify();
   const [d, setD] = useState<Settings>(settings);
   const [saving, setSaving] = useState(false);
   const loaded = useRef(false);
 
   useEffect(() => {
-    if (!loaded.current) {
+    if (!loaded.current && !loading) {
       setD(settings);
       loaded.current = true;
     }
-  }, [settings]);
+  }, [settings, loading]);
 
   const dirty = useMemo(() => JSON.stringify(d) !== JSON.stringify(settings), [d, settings]);
   const up = <K extends keyof Settings>(k: K, v: Settings[K]) => setD((p) => ({ ...p, [k]: v }));
@@ -201,6 +201,9 @@ function SettingsPage() {
         <SettingsSection id="options" title="Options de l'invitation">
           <SettingsRow label="Flouter le QR code jusqu'au jour J" description="Le pass devient téléchargeable le jour du mariage.">
             <Switch checked={d.qrVerrouilleAvantJourJ} onChange={(e) => up("qrVerrouilleAvantJourJ", e.target.checked)} aria-label="Flouter le QR code" />
+          </SettingsRow>
+          <SettingsRow label="Cadre doré autour de la carte" description="Désactivé par défaut (modèle v22 sans cadre).">
+            <Switch checked={!!d.cadre} onChange={(e) => up("cadre", e.target.checked)} aria-label="Cadre doré" />
           </SettingsRow>
           <SettingsRow label="Afficher la table sur l'invitation" description="L'invité voit sa table sur le lien et sur son pass.">
             <Switch checked={d.afficherTable} onChange={(e) => up("afficherTable", e.target.checked)} aria-label="Afficher la table" />

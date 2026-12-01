@@ -18,3 +18,13 @@
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-script: var(--font-vibes), cursive;
 }
+
+/* Navigation en cours : la page s'estompe légèrement */
+html[data-navigating] main {
+  opacity: 0.55;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+main {
+  transition: opacity 0.2s ease;
+}

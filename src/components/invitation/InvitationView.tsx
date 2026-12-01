@@ -52,22 +52,65 @@ export function InvitationView({ s, guest, track }: { s: Settings; guest: GuestI
   const placesTxt = guest.places > 0 ? `Valable pour ${guest.places} personne${guest.places > 1 ? "s" : ""}` : "";
   const showTable = s.afficherTable && !!guest.tableName;
 
-  /* ---- Écran d'ouverture : l'enveloppe s'ouvre toute seule ---- */
-  const [opening, setOpening] = useState(false);
+  /* ---- Écran d'ouverture : loader dans l'enveloppe, puis la carte sort ---- */
+  const [ready, setReady] = useState(false);
   const [introHidden, setIntroHidden] = useState(false);
   useEffect(() => {
     document.documentElement.style.overflow = "hidden";
-    const t1 = setTimeout(() => setOpening(true), 700);
-    const t2 = setTimeout(() => {
-      setIntroHidden(true);
-      document.documentElement.style.overflow = "";
-    }, 2700);
+    const t0 = performance.now();
+    let started = false;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const start = () => {
+      if (started) return;
+      started = true;
+      const wait = Math.max(0, 900 - (performance.now() - t0)); // loader visible au moins 0,9 s
+      timers.push(
+        setTimeout(() => {
+          setReady(true);
+          timers.push(
+            setTimeout(() => {
+              setIntroHidden(true);
+              document.documentElement.style.overflow = "";
+            }, 2900),
+          );
+        }, wait),
+      );
+    };
+    const fonts: Promise<unknown> = document.fonts
+      ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 4000))])
+      : Promise.resolve();
+    const page = new Promise<void>((r) =>
+      document.readyState === "complete" ? r() : window.addEventListener("load", () => r(), { once: true }),
+    );
+    Promise.all([page, fonts]).then(start);
+    timers.push(setTimeout(start, 15000)); // sécurité
     return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
+      timers.forEach(clearTimeout);
       document.documentElement.style.overflow = "";
     };
   }, []);
+
+  /* Lettrage « save the date » recoloré pour le papier crème de la lettre */
+  const [letterSrc, setLetterSrc] = useState<string>("");
+  useEffect(() => {
+    const src = s.medias.saveTheDate;
+    if (!src) return;
+    let alive = true;
+    const recolor = (svg: string) =>
+      "data:image/svg+xml;base64," +
+      btoa(unescape(encodeURIComponent(svg.replace(/#fff1d2/gi, "#c99a4e").replace(/#f0be73/gi, "#8a5a20"))));
+    (async () => {
+      try {
+        const r = await fetch(src);
+        const txt = await r.text();
+        if (alive && txt.includes("<svg")) return setLetterSrc(recolor(txt));
+      } catch {}
+      if (alive) setLetterSrc(src);
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [s.medias.saveTheDate]);
 
   /* ---- Suivi d'ouverture (ignoré en aperçu) ---- */
   useEffect(() => {
@@ -242,37 +285,79 @@ export function InvitationView({ s, guest, track }: { s: Settings; guest: GuestI
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.salle.nom + ", " + s.salle.adresse)}`;
 
   return (
-    <div className="inv">
+    <div className={`inv${s.cadre ? " cadre" : ""}`}>
       {/* ===================== ÉCRAN D'OUVERTURE ===================== */}
-      <div id="intro" className={`${opening ? "opening" : ""} ${introHidden ? "hide" : ""}`}>
-        <div className="intro-label caps">{s.textes.introLabel}</div>
-        <div className="intro-guest script">{guest.name}</div>
-        <div className="intro-places caps" style={{ marginBottom: 0 }}>
-          {placesTxt}
-        </div>
-        <div className="env-wrap">
-          <div className={`env ${opening ? "open" : ""}`}>
-            <div className="env-back" />
-            <div className="letter">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={s.medias.saveTheDate} alt="Save the date" />
-            </div>
-            <div className="env-front" />
-            <svg className="env-lines" viewBox="0 0 290 190" preserveAspectRatio="none">
-              <path d="M0 190 L120 92 M290 190 L170 92" />
-            </svg>
-            <div className="flap">
-              <div className="tri" />
-              <svg viewBox="0 0 290 118" preserveAspectRatio="none">
-                <path d="M0 0 L145 118 L290 0" />
-              </svg>
-            </div>
-            <div className="wax">
-              <span>{`${s.mariee[0] ?? ""}&${s.marie[0] ?? ""}`}</span>
-            </div>
-          </div>
+      <div id="intro" className={`${ready ? "ready" : ""} ${introHidden ? "hide" : ""}`}>
+
+  <div className="env-stage">
+    <div className="env">
+      
+      <svg className="env-svg back" viewBox="0 0 320 345" aria-hidden="true">
+        <defs>
+          <linearGradient id="eBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1b0c06"/><stop offset="1" stopColor="#2a140a"/></linearGradient>
+          <linearGradient id="eFlap" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#2e160a"/><stop offset="1" stopColor="#4a250f"/></linearGradient>
+          <linearGradient id="eIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8e2f3a"/><stop offset="1" stopColor="#5c1620"/></linearGradient>
+          <linearGradient id="eInBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3d0c14"/><stop offset="1" stopColor="#6a1d28"/></linearGradient>
+          <filter id="eGrain" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/>
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .82  0 0 0 0 .6  0 0 0 .035 0" result="g"/>
+            <feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/>
+            <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge>
+          </filter>
+          <filter id="eBlur"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+        <ellipse cx="160" cy="338" rx="150" ry="9" fill="#000" opacity=".65" filter="url(#eBlur)"/>
+        <g filter="url(#eGrain)">
+          <path d="M0 125 L148 14 Q160 5 172 14 L320 125 Z" fill="url(#eFlap)"/>
+          <rect x="0" y="125" width="320" height="220" rx="6" fill="url(#eBody)"/>
+        </g>
+        <path d="M17 125 L150 26 Q160 19 170 26 L303 125 Z" fill="url(#eIn)"/>
+        <path d="M17 125 L150 26 Q160 19 170 26 L303 125" fill="none" stroke="#c98a6a" strokeWidth=".8" opacity=".7"/>
+        <path d="M0 125 L148 14 Q160 5 172 14 L320 125" fill="none" stroke="#e3a95f" strokeWidth=".7" opacity=".45"/>
+        <rect x="10" y="132" width="300" height="112" fill="url(#eInBack)"/>
+      </svg>
+
+      <div className="letter"><div className="letter-in">{letterSrc && /* eslint-disable-next-line @next/next/no-img-element */ <img src={letterSrc} alt="" />}</div></div>
+
+      
+      <svg className="env-svg front" viewBox="0 0 320 345" aria-hidden="true">
+        <defs>
+          <linearGradient id="eL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#42200c"/><stop offset="1" stopColor="#2b1308"/></linearGradient>
+          <linearGradient id="eR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stopColor="#2c1308"/><stop offset="1" stopColor="#1c0b04"/></linearGradient>
+          <linearGradient id="eB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#52270f"/><stop offset="1" stopColor="#2e1408"/></linearGradient>
+          <filter id="eShadow" x="-10%" y="-20%" width="120%" height="140%"><feDropShadow dx="0" dy="-2" stdDeviation="3" floodColor="#000" floodOpacity=".55"/></filter>
+          <filter id="eGrain2" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="9" result="n"/>
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .82  0 0 0 0 .6  0 0 0 .035 0" result="g"/>
+            <feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/>
+            <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge>
+          </filter>
+          <linearGradient id="eEdge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#e3a95f" stopOpacity=".2"/><stop offset=".5" stopColor="#f6cf8e"/><stop offset="1" stopColor="#e3a95f" stopOpacity=".2"/></linearGradient>
+        </defs>
+        <g filter="url(#eGrain2)">
+          <path d="M0 127 L146 236 Q156 243 146 250 L0 345 Z" fill="url(#eL)" filter="url(#eShadow)"/>
+          <path d="M320 127 L174 236 Q164 243 174 250 L320 345 Z" fill="url(#eR)" filter="url(#eShadow)"/>
+          <path d="M3 345 L144 226 Q160 214 176 226 L317 345 Z" fill="url(#eB)" filter="url(#eShadow)"/>
+        </g>
+        <path d="M0 127 L146 236" stroke="#e3a95f" strokeWidth=".8" opacity=".55" fill="none"/>
+        <path d="M320 127 L174 236" stroke="#e3a95f" strokeWidth=".8" opacity=".55" fill="none"/>
+        <path d="M3 345 L144 226 Q160 214 176 226 L317 345" stroke="url(#eEdge)" strokeWidth="1" fill="none"/>
+        <path d="M.5 126 V338.5 Q.5 344.5 6.5 344.5 H313.5 Q319.5 344.5 319.5 338.5 V126" fill="none" stroke="#e3a95f" strokeWidth=".8" opacity=".45"/>
+      </svg>
+
+      
+        <div className="env-loader" aria-label="Chargement">
+          <div className="spin">{Array.from({ length: 12 }, (_, i) => <i key={i} />)}</div>
+          <div className="loader-txt caps">Chargement…</div>
         </div>
       </div>
+      <div className="env-guest named">
+        <div className="intro-label caps">{s.textes.introLabel}</div>
+        <div className="intro-guest script">{guest.name}</div>
+        <div className="intro-places caps">{placesTxt}</div>
+      </div>
+    </div>
+  </div>
 
       {s.medias.musique && (
         <button

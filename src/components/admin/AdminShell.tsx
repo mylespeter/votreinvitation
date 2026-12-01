@@ -25,6 +25,7 @@ import { cn } from "@/components/my-ui/lib/utils";
 import { DataProvider, useStore } from "@/lib/store";
 import { authFetch } from "@/lib/api";
 import { Logo } from "@/components/Logo";
+import { NavProgress } from "./NavProgress";
 import { ROLE_LABEL, ROLE_TONE } from "@/lib/roles";
 import { coupleName, formatWeddingDate } from "@/lib/utils";
 import { MyAccountDialog } from "./MyAccountDialog";
@@ -220,6 +221,7 @@ function Shell({ children }: { children: ReactNode }) {
         )}
 
         <main className="min-w-0 flex-1">{children}</main>
+        <NavProgress />
       </div>
 
       {/* ─── Menu (téléphone) ─── */}
