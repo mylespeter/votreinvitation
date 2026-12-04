@@ -252,6 +252,47 @@ function OverlayPanel({
 }
 
 /** Bouton qui ouvre / ferme un panneau. Sans enfants : bouton d'icône carré. */
+// export function SidePanelToggle({
+//   open,
+//   onClick,
+//   controls,
+//   openLabel = "Afficher le panneau",
+//   closeLabel = "Masquer le panneau",
+//   icon = "panel",
+//   children,
+//   className,
+// }: {
+//   open: boolean;
+//   onClick: () => void;
+//   /** id du SidePanel */
+//   controls?: string;
+//   openLabel?: string;
+//   closeLabel?: string;
+//   icon?: IconName;
+//   children?: React.ReactNode;
+//   className?: string;
+// }) {
+//   const label = open ? closeLabel : openLabel;
+//   return (
+//     <Button
+//       variant="secondary"
+//       size="md"
+//       icon={icon}
+//       iconOnly={!children}
+//       onClick={onClick}
+//       aria-expanded={open}
+//       aria-controls={controls}
+//       aria-label={children ? undefined : label}
+//       data-tip={children ? undefined : label}
+//       className={className}
+//     >
+//       {children}
+//     </Button>
+//   );
+// }
+
+
+
 export function SidePanelToggle({
   open,
   onClick,
@@ -259,25 +300,27 @@ export function SidePanelToggle({
   openLabel = "Afficher le panneau",
   closeLabel = "Masquer le panneau",
   icon = "panel",
+  mobileIcon = "menu", // icône affichée sous 1024 px
   children,
   className,
 }: {
   open: boolean;
   onClick: () => void;
-  /** id du SidePanel */
   controls?: string;
   openLabel?: string;
   closeLabel?: string;
   icon?: IconName;
+  mobileIcon?: IconName;
   children?: React.ReactNode;
   className?: string;
 }) {
   const label = open ? closeLabel : openLabel;
+  const wide = useMediaQuery("(min-width: 1024px)");
   return (
     <Button
       variant="secondary"
       size="md"
-      icon={icon}
+      icon={wide ? icon : mobileIcon}
       iconOnly={!children}
       onClick={onClick}
       aria-expanded={open}

@@ -38,7 +38,7 @@ export function Gate({
 
 /** Conteneur standard des pages (comme les pages my-ui) */
 export function Page({ children }: { children: ReactNode }) {
-  return <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 p-4 sm:p-6">{children}</div>;
+  return <div className="mx-auto flex w-full bg-white max-w-7xl flex-col gap-5 p-4 sm:p-6">{children}</div>;
 }
 
 /** En-tête standard : titre, sous-titre, actions */
