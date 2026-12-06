@@ -3393,7 +3393,7 @@ export function InvitationView({ s, guest, track }: { s: Settings; guest: GuestI
       </div>
       <div className="env-guest named">
         <div className="intro-label caps">{s.textes.introLabel}</div>
-        <div className="intro-guest script">{guest.name}</div>
+        <div className="text-3xl caps">{guest.name}</div>
         <div className="intro-places caps">{placesTxt}</div>
       </div>
       <button
@@ -3430,7 +3430,7 @@ export function InvitationView({ s, guest, track }: { s: Settings; guest: GuestI
         <header className="hero">
           <div className="guest-bar">
             <div className="lbl caps">{s.textes.introLabel}</div>
-            <div className="name caps">{guest.name}</div>
+            <div className="text caps">{guest.name}</div>
             <div className="places caps">{placesTxt}</div>
             {showTable && <TableTag label={s.textes.tableLabel} name={guest.tableName!} />}
           </div>
